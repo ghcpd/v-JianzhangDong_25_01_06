@@ -1,0 +1,9 @@
+=== auto_test run: 2026-01-06T03:10:31.697202Z ===
+[PASS] requirements: no stdlib entries: requirements.txt is empty (no third-party deps)
+[PASS] config.py: default logs path: config.py defines a conservative, cross-platform default: 'logs'
+[PASS] settings.json: local logs: settings.json uses local 'logs' as the default
+[PASS] run scripts: consistent helpers: Both run.sh and run.bat contain the standardized command 'python app.py ./logs'
+[PASS] legacy script: deprecated: Legacy script is marked DEPRECATED and does not execute the app
+
+TEST PASSED
+
