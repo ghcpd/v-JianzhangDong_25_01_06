@@ -1,1 +1,2 @@
-pathlib
+# Core dependencies
+# Note: pathlib is a built-in module and does not need to be listed
