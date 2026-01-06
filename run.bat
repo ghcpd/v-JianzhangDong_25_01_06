@@ -1,1 +1,1 @@
-python app.py logs
+python app.py ./logs

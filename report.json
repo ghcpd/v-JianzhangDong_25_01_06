@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "total_issues": 5,
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "Dependency Management",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "requirements.txt includes 'pathlib', which is part of Python's standard library since Python 3.4 and does not need to be declared as a dependency.",
+      "impact": "Redundant entries in dependency files can confuse maintainers and lead to unnecessary installation attempts.",
+      "proposed_fix": "Remove 'pathlib' from requirements.txt."
+    },
+    {
+      "id": 2,
+      "category": "Configuration Management",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "config.py contains hard-coded configuration that is not used anywhere in the codebase.",
+      "impact": "Unused configuration files clutter the project and can mislead developers about active settings.",
+      "proposed_fix": "Remove the unused config.py file."
+    },
+    {
+      "id": 3,
+      "category": "Configuration Management",
+      "file": "settings.json",
+      "line_numbers": [1, 2, 3, 4],
+      "description": "settings.json contains configuration settings that are not referenced in the code.",
+      "impact": "Unused configuration files increase maintenance overhead and potential confusion.",
+      "proposed_fix": "Remove the unused settings.json file."
+    },
+    {
+      "id": 4,
+      "category": "Build Scripts",
+      "file": "run.bat",
+      "line_numbers": [1],
+      "description": "run.bat uses 'logs' while run.sh uses './logs', creating inconsistency in run scripts.",
+      "impact": "Inconsistent paths in platform-specific scripts can cause failures when running on different systems or when paths are relative.",
+      "proposed_fix": "Standardize the log directory path in both run.bat and run.sh to use './logs'."
+    },
+    {
+      "id": 5,
+      "category": "Project Structure",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1, 2, 3],
+      "description": "scripts/old_run.py appears to be an unused legacy script that duplicates functionality of run.sh.",
+      "impact": "Unused files in the project structure reduce clarity and increase maintenance burden.",
+      "proposed_fix": "Remove the unused scripts/old_run.py file."
+    }
+  ]
+}
