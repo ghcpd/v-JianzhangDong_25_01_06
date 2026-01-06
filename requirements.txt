@@ -1,1 +1,2 @@
-pathlib
+# No third-party runtime dependencies required (stdlib-only project)
+# Add pinned dependencies here if/when the project needs external packages

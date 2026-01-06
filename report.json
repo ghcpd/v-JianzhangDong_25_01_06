@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "total_issues": 8,
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 2
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "requirements.txt declares a stdlib-only module ('pathlib'), which is incorrect and misleading.",
+      "impact": "Confuses dependency management and may cause package-install tooling to behave incorrectly or reviewers to mistrust the requirements file.",
+      "proposed_fix": "Remove stdlib modules from requirements.txt; document that the project has no runtime third-party deps."
+    },
+    {
+      "id": 2,
+      "category": "configuration",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "Config contains a hard-coded Linux-specific path (/var/log/myapp); file was also effectively unused in runtime.",
+      "impact": "Non-portable default and potential confusion for contributors on other platforms.",
+      "proposed_fix": "Load configuration from settings.json when present and fall back to a relative ./logs path; expose LOG_DIR as a resolved Path."
+    },
+    {
+      "id": 3,
+      "category": "configuration",
+      "file": "settings.json",
+      "line_numbers": [1,2,3],
+      "description": "settings.json contained an absolute Linux path and was inconsistent with project layout.",
+      "impact": "Misleading configuration and non-portable defaults.",
+      "proposed_fix": "Use a relative './logs' default and keep settings.json as the canonical, human-editable config."
+    },
+    {
+      "id": 4,
+      "category": "scripts",
+      "file": "run.sh",
+      "line_numbers": [1],
+      "description": "Shell run script did not ensure the target logs directory existed and used an inconsistent invocation compared to Windows script.",
+      "impact": "Causes novice users to fail when ./logs is missing; inconsistent UX between platforms.",
+      "proposed_fix": "Make run scripts idempotent: create ./logs if missing and call the same entrypoint."
+    },
+    {
+      "id": 5,
+      "category": "scripts",
+      "file": "run.bat",
+      "line_numbers": [1],
+      "description": "Windows run script used a different path syntax and did not create the logs directory beforehand.",
+      "impact": "Windows users may encounter failures; inconsistent behaviour across platforms.",
+      "proposed_fix": "Unify with the POSIX script: ensure logs directory exists and call the same app.py ./logs argument."
+    },
+    {
+      "id": 6,
+      "category": "dead_code",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1,2],
+      "description": "Legacy helper script invokes app via os.system and is redundant with other entrypoints.",
+      "impact": "Increases maintenance surface and may be accidentally used; contains brittle implementation.",
+      "proposed_fix": "Mark the file as deprecated (or remove). Provide clear pointers to supported entrypoints."
+    },
+    {
+      "id": 7,
+      "category": "repository_hygiene",
+      "file": ".gitignore",
+      "line_numbers": [],
+      "description": "Repository lacked a .gitignore specifying common Python artifacts (e.g. __pycache__, logs/).",
+      "impact": "Temporary files and logs may be accidentally committed.",
+      "proposed_fix": "Add a minimal .gitignore covering common Python and local artifacts."
+    },
+    {
+      "id": 8,
+      "category": "documentation",
+      "file": "README.md",
+      "line_numbers": [],
+      "description": "No project README explaining setup, run commands, or the new verification tooling.",
+      "impact": "Onboarding friction for contributors and maintainers; unclear where maintenance scripts live.",
+      "proposed_fix": "Add a concise README describing project layout, run scripts, and how to run auto_test.py."
+    }
+  ]
+}
