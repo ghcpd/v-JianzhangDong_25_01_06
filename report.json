@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 2,
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "Run Scripts Inconsistency",
+      "file": "run.bat",
+      "line_numbers": [1],
+      "description": "run.bat uses 'logs' directory path while run.sh uses './logs'. Inconsistent path formats between Windows and Unix entry points.",
+      "impact": "Creates confusion for developers using different platforms and introduces potential portability issues.",
+      "proposed_fix": "Standardize both run.bat and run.sh to use the same relative path format ('logs' or './logs') with clear documentation."
+    },
+    {
+      "id": 2,
+      "category": "Unused Artifact",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1, 2, 3],
+      "description": "scripts/old_run.py is a deprecated run script using os.system() which duplicates functionality already provided by run.bat and run.sh.",
+      "impact": "Clutters the project with dead code, creates maintenance confusion, and represents outdated patterns.",
+      "proposed_fix": "Remove scripts/old_run.py as it is replaced by platform-specific shell scripts."
+    },
+    {
+      "id": 3,
+      "category": "Unused Dependency",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "pathlib is listed as a pip dependency, but pathlib is a built-in module in Python 3.4+ and should not be installed via pip.",
+      "impact": "Violates best practices for dependency management and may cause confusion about actual project dependencies.",
+      "proposed_fix": "Remove 'pathlib' from requirements.txt as it is a standard library module."
+    },
+    {
+      "id": 4,
+      "category": "Redundant Configuration",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "config.py defines LOG_DIR = '/var/log/myapp' which is hardcoded and never imported or used anywhere in the project.",
+      "impact": "Dead code that creates false assumptions about configuration handling and increases maintenance burden.",
+      "proposed_fix": "Remove unused config.py file or refactor to use actual application configuration if needed."
+    },
+    {
+      "id": 5,
+      "category": "Redundant Configuration",
+      "file": "settings.json",
+      "line_numbers": [2, 3],
+      "description": "settings.json contains hardcoded 'log_dir' and 'output_format' which are not referenced by any code in the project.",
+      "impact": "Configuration file exists but has no functional purpose, creating false expectations about how the application is configured.",
+      "proposed_fix": "Remove settings.json as configuration values are not used by the application."
+    },
+    {
+      "id": 6,
+      "category": "Configuration Inconsistency",
+      "file": "config.py, settings.json",
+      "line_numbers": [1, 2],
+      "description": "config.py and settings.json specify different hardcoded log directories (/var/log/myapp vs context-dependent usage) with no clear purpose.",
+      "impact": "Creates confusion about which configuration is authoritative and demonstrates poor configuration design.",
+      "proposed_fix": "Consolidate configuration handling or remove unused configuration files."
+    },
+    {
+      "id": 7,
+      "category": "Documentation Missing",
+      "file": "README.md",
+      "line_numbers": [],
+      "description": "Project lacks a README.md file explaining the project structure, how to set up the environment, and how to run the application.",
+      "impact": "New developers cannot easily understand project purpose, structure, and setup procedures.",
+      "proposed_fix": "Create README.md with setup instructions, usage guide, and project overview."
+    }
+  ]
+}
