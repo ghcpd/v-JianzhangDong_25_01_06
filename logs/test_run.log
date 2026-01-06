@@ -1,0 +1,11 @@
+=== auto_test run: 2026-01-06T02:30:18.209433Z ===
+[PASS] requirements.txt: no stdlib deps: no stdlib entries found
+[PASS] config.py: deprecated marker: config.py marked deprecated
+[PASS] settings.json: deprecated marker: settings.json marked deprecated
+[PASS] scripts/old_run.py: deprecated marker: old_run.py marked deprecated
+[PASS] run scripts: consistency: both scripts use ./logs
+[PASS] report.json: summary consistency: summary matches details
+[PASS] README.md: present and instructive: README.md references auto_test.py
+---
+TEST PASSED
+

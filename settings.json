@@ -1,4 +1,4 @@
 {
-  "log_dir": "/var/log/myapp",
-  "output_format": "text"
+  "_deprecated": "settings.json is unused by the application. Kept for backward reference.",
+  "notes": "Remove this file if not needed. Use CLI argument to provide log directory at runtime."
 }

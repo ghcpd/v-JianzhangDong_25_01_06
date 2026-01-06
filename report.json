@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "total_issues": 6,
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 3
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "dependency",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "`requirements.txt` lists `pathlib`, which is part of Python's standard library and should not be declared as an external dependency.",
+      "impact": "Causes confusion for environment setup tools and may mislead contributors about required packages.",
+      "proposed_fix": "Remove `pathlib` from requirements and leave a comment explaining there are no runtime external dependencies."
+    },
+    {
+      "id": 2,
+      "category": "configuration",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "`config.py` contains a hard-coded Unix path (`/var/log/myapp`) and is not referenced by the application.",
+      "impact": "Misleading/unused configuration increases maintenance burden and may confuse cross-platform users.",
+      "proposed_fix": "Mark the file as deprecated or remove it; prefer passing runtime configuration via CLI or environment variables."
+    },
+    {
+      "id": 3,
+      "category": "configuration",
+      "file": "settings.json",
+      "line_numbers": [1,2,3],
+      "description": "`settings.json` is unused by the codebase and contains a hard-coded Unix path.",
+      "impact": "Unused configuration can cause confusion and drift between documentation and runtime behavior.",
+      "proposed_fix": "Remove or mark the file as deprecated; centralize configuration handling if needed."
+    },
+    {
+      "id": 4,
+      "category": "scripts",
+      "file": "run.bat / run.sh",
+      "line_numbers": [1,1],
+      "description": "Windows and Unix run scripts were inconsistent (different relative-path styles) and did not ensure the `logs` directory exists.",
+      "impact": "Inconsistent developer experience across platforms and fragile local runs when `logs` does not exist.",
+      "proposed_fix": "Unify scripts to use `./logs`, make them idempotent by creating `logs` if missing."
+    },
+    {
+      "id": 5,
+      "category": "cleanup",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1,2],
+      "description": "`scripts/old_run.py` is a thin wrapper that duplicates other run entry points and uses `os.system`.",
+      "impact": "Redundant code increases maintenance surface and may confuse contributors about the canonical run method.",
+      "proposed_fix": "Remove or mark the file as deprecated; prefer `run.sh`, `run.bat`, or direct `python app.py`."
+    },
+    {
+      "id": 6,
+      "category": "documentation",
+      "file": "README.md",
+      "line_numbers": [],
+      "description": "Project lacks a top-level README describing purpose and developer workflows.",
+      "impact": "Slows onboarding and makes maintenance harder for new contributors.",
+      "proposed_fix": "Add a concise README describing files, setup steps, and how to run `auto_test.py`."
+    }
+  ]
+}

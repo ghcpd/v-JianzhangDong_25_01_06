@@ -1,1 +1,3 @@
-pathlib
+# No external runtime dependencies required.
+# Keep this file for tooling environments that expect a requirements.txt.
+# If you add third-party packages, list them here (one per line).
