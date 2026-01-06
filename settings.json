@@ -1,4 +1,5 @@
 {
   "log_dir": "/var/log/myapp",
-  "output_format": "text"
+  "output_format": "text",
+  "DEPRECATED": "This file is no longer used by the CLI; supply log_dir via CLI argument"
 }
