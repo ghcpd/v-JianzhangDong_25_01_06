@@ -1,1 +1,2 @@
-pathlib
+# No third-party dependencies are required by this project.
+# Keep this file for tooling that expects it (e.g., CI or dependency scanners).

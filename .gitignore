@@ -1,0 +1,6 @@
+# Ignore logs produced by the auto_test script
+logs/
+
+# Python cache files
+__pycache__/
+*.pyc

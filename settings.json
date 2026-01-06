@@ -1,4 +1,4 @@
 {
-  "log_dir": "/var/log/myapp",
-  "output_format": "text"
+  "archived": true,
+  "note": "This file was removed from active usage and archived at archive/settings.json"
 }
