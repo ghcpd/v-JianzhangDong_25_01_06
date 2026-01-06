@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_issues": 7,
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 4
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "Runtime requirements list includes a standard-library module 'pathlib'.",
+      "impact": "Confusing dependency declaration and may mislead package management tools.",
+      "proposed_fix": "Remove 'pathlib' from requirements.txt and document Python version requirements."
+    },
+    {
+      "id": 2,
+      "category": "dependencies",
+      "file": "requirements.txt",
+      "line_numbers": [],
+      "description": "No Python version constraint is documented, while the code uses Python 3.9+ typing (list[str], dict[str, int]).",
+      "impact": "Users may install with older Python versions causing runtime errors.",
+      "proposed_fix": "Document Python 3.9+ requirement in requirements.txt or project metadata."
+    },
+    {
+      "id": 3,
+      "category": "configuration",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "Hard-coded Unix path '/var/log/myapp' and file is not used by the CLI; this is confusing on other platforms.",
+      "impact": "Platform-specific assumptions and maintenance confusion.",
+      "proposed_fix": "Deprecate or remove the file and use CLI args for log directory."
+    },
+    {
+      "id": 4,
+      "category": "configuration",
+      "file": "settings.json",
+      "line_numbers": [1,2,3],
+      "description": "Contains platform-specific default log path and is not consumed by the entry point, causing duplicate/conflicting configuration.",
+      "impact": "Redundant configuration and potential confusion for operators.",
+      "proposed_fix": "Deprecate or remove the file and consolidate configuration handling."
+    },
+    {
+      "id": 5,
+      "category": "build/run scripts",
+      "file": "run.bat",
+      "line_numbers": [1],
+      "description": "Windows run script used inconsistent argument format compared to Unix script (previously 'logs' vs './logs').",
+      "impact": "Inconsistency may confuse contributors about expected path semantics.",
+      "proposed_fix": "Unify run scripts to use './logs' to make invocation explicit and consistent."
+    },
+    {
+      "id": 6,
+      "category": "unused files",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1,2],
+      "description": "Obsolete helper script that just shells out to run the app; duplicative and not maintained.",
+      "impact": "Increases maintenance surface and can mislead contributors.",
+      "proposed_fix": "Remove or clearly mark the script as DEPRECATED."
+    },
+    {
+      "id": 7,
+      "category": "documentation",
+      "file": "README.md",
+      "line_numbers": [],
+      "description": "Repository lacks a top-level README describing purpose, installation, and maintenance scripts.",
+      "impact": "Onboarding friction for contributors and operators.",
+      "proposed_fix": "Add README.md with project overview, setup, and instructions for auto_test.py and logs."
+    }
+  ]
+}
