@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "total_issues": 6,
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "category": "Unused Files",
+      "file": "scripts/old_run.py",
+      "line_numbers": [1, 2],
+      "description": "Old run script using deprecated os.system() approach. Replaced by run.bat and run.sh",
+      "impact": "Maintenance burden - developers may be confused about which script to use",
+      "proposed_fix": "Delete scripts/old_run.py and scripts/ directory if no longer needed"
+    },
+    {
+      "id": 2,
+      "category": "Run Scripts - Inconsistency",
+      "file": "run.bat, run.sh",
+      "line_numbers": [1, 1],
+      "description": "Inconsistent path references: run.bat uses 'logs' while run.sh uses './logs'",
+      "impact": "Cross-platform inconsistency may cause confusion and potential issues",
+      "proposed_fix": "Unify to use './logs' in both scripts for consistency"
+    },
+    {
+      "id": 3,
+      "category": "Dependency - Unnecessary",
+      "file": "requirements.txt",
+      "line_numbers": [1],
+      "description": "pathlib is listed as a dependency but it's a built-in Python module (available since Python 3.4)",
+      "impact": "Unnecessary dependency declaration inflates requirements and confuses developers",
+      "proposed_fix": "Remove pathlib from requirements.txt as it's a built-in module"
+    },
+    {
+      "id": 4,
+      "category": "Configuration - Hard-coded Paths",
+      "file": "config.py",
+      "line_numbers": [1],
+      "description": "Hard-coded Unix path /var/log/myapp without environment awareness",
+      "impact": "Not portable across environments and platforms",
+      "proposed_fix": "Remove or make configurable via environment variables with sensible defaults"
+    },
+    {
+      "id": 5,
+      "category": "Configuration - Hard-coded Paths",
+      "file": "settings.json",
+      "line_numbers": [2, 3],
+      "description": "Hard-coded paths in configuration file (/var/log/myapp) without environment variables",
+      "impact": "Configuration not portable, requires manual edits for different environments",
+      "proposed_fix": "Use environment variables or relative paths for configuration values"
+    },
+    {
+      "id": 6,
+      "category": "Project Structure",
+      "file": "scripts/",
+      "line_numbers": [],
+      "description": "scripts/ directory only contains old_run.py which is deprecated and should be removed",
+      "impact": "Unnecessary directory in project structure, maintenance burden",
+      "proposed_fix": "Delete scripts/ directory after removing old_run.py"
+    }
+  ]
+}
