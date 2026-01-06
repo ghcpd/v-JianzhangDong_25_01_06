@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+env/
+venv/
+
+# Logs and runtime
+logs/
+*.log
+
+# Editor
+.vscode/
+.idea/
